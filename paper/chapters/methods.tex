@@ -1,0 +1,56 @@
+\chapter{Methods}
+
+\section{Frontend}
+
+Vue was chosen as the Framework for the Frontend as its Single File Components (SFCs) allow the independent development of functionalities, further Vues hot reloads in development mode eliminate the need to constantly reload the application while debugging.
+These components can be reused across the application and can be modified without interfering with other parts of the application, enforcing a clear separation
+of concern out of the box.
+The Frontend communicates with the backend by making calls to the endpoints the API provides, for this the components import the APIs methods and access the endpoints like a regular function.
+The Master-Detail View is applied in two layers: the Home page gives an overview of the entire Database, with each element corresponding to a type of entry into the Database.
+Each type of entry shows a list of all entries of that type, and the elements of these lists hold the full data of an entry.
+
+\section{API \& Server}
+The application has the following communication flow:
+\newline
+Vue Frontend (port 8080) $\to$ HTTP $\to$ Express Backend (port 8282) $\to$ MySQL Database (port 3306).
+
+REST API was chosen as my data model maps perfectly to RESTs resource-based structure and the search functionality only looks for IDs, so GraphQLs strength in handling complex queries would not have been beneficial here. On the contrary the implementation of GraphQL is more complex than REST.
+The CRUD function implementation has three stages: in the first stage the servers HTTP methods are called by the Frontend via the API, then these methods call functions of the ORM classes who validate the incoming data, they in turn call the StorageHandlers CRUD functions who the assembles SQL queries to interact with the DB.
+
+The search functionality is rather simple as it only searches by id are implented for the application. Every table is queried with the given ID, if one table has an entry for it this entry is returned, if no table has a corresponding entry the user sees a message that no entry is there.
+
+
+\subsection{Startup Guide}
+In order to run the server (and the whole application) docker must be available on the system as all three main components have their own container.
+\begin{enumerate}
+    \item make sure you have Docker installed
+    \item open the compressed tar archive with \textit{tar xvzf dawe\_project\_reuter.tar.gz}
+    \item go into the directory with \textit{cd filename}
+    \item runt he startup command: \textit{docker compose up --build}
+    \item wait until the build is complete, this may take a while
+    \item type \textit{localhost:8080} in the browser of your choice, the App runs there
+    \item power the containers down with \textit{docker compose down}
+\end{enumerate}
+
+\newpage
+
+\section{Database Integration}
+\subsection{Database Schema}
+A MySQL Database was chosen for this project, since GEO provides a clear overview which fields each type of entity has, so the flexibility of document based DBs was not needed here. GEO has five main types of entities: Platforms, Samples, Series, Datasets and Profiles, each of them is represented in the database by one table. The entities Platforms, Samples and Profiles however have an additional table displaying the associated (expression) tables of each entry. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/diagram.png}
+    \caption{Data structure}
+    %\label{fig:enter-label}
+\end{figure}
+
+\subsection{Integration Approach}
+A hybrid approach was chosen for the database integration: ORM classes are used only for data validation and business logic, all database interactions are handled by a custom StorageHandler, achieving a clear separation of concern. This setup has multiple benefits: high performance from the direct SQL queries created by the StorageHandler, good maintainability as there is only one entity communicating with the database, and switching databases is easier as only the StorageHandler needs to be changed.
+As the DB runs in its own Docker container with an attached volume, the data is persisted there and won't be lost after stopping the container. Retrieval is handled by the StorageHandler which sends direct SQL queries to the database and passes that information back to the ORM classes and the server.
+
+\newpage
+\section{Software Design}
+The application has three main parts, each with its own Docker container: The Vue Frontend (port 8080), the sever with the ORM classes and the StorageHandler (port 8282) and the MySQL Database (port 3306).
+Since three Docker containers hold the three main parts of this application scalability is there, but only with a significant effort as setting up the infrastructure with kubernetes requires some serious work. Further relational databases like the one used here don't scale endlessly like wide-column stores can.
+The Frontend communicates with the server via HTTP requests which are handled by a REST API, the server retrieves and sends data to the database via direct SQL queries prepared by the StorageHandler.

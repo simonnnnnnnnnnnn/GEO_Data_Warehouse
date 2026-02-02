@@ -1,0 +1,70 @@
+\chapter{Results}
+
+When starting the application the user arrives at the home screen where the five main entities are presented, additionally the search bar as well as the Impresssum can be accessed from here.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Home.png}
+    \caption{Home page}
+    %\label{fig:enter-label}
+\end{figure}
+
+The Impressum is presented after clicking the corresponding button and looks like this:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/Impressum.png}
+    \caption{Impressum}
+    %\label{fig:enter-label}
+\end{figure}
+
+The search bar is kept very simple, it searches by ID, of no entry with the typed ID is found it shows a simple message informing the user that no entry for this OD exists. If an entry is found it is presented to the user.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/no_result.png}
+    \caption{Search Bar, no results}
+    %\label{fig:enter-label}
+\end{figure}
+
+After selecting one of the main five entities a list with the first ten entries is presented, showing only minimal information about each entry itself. Here three buttons for each entry can be used to view, edit or delete that entry.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/entitylist.png}
+    \caption{List of Entries}
+    %\label{fig:enter-label}
+\end{figure}
+
+When viewing an entry the full table is presented to the user, entries of the types Platform, Sample and Profile also display the secondary table belonging to each entry at the bottom. Additionally all types of entries except Profile display the entries of different types they are associated with.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/view.png.png}
+    \caption{View of an Entry}
+    %\label{fig:enter-label}
+\end{figure}
+
+Next to the "view" button is the "edit" button which opens a form in which the fields of an entry may be changed, here the secondary tables belonging to Platform, Sample and Profile entries can be changed, created or deleted as well.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\linewidth]{figures/edit1.png}
+        \caption{main fields}
+    \end{subfigure}
+    \begin{subfigure}{0.45\textwidth}
+        \includegraphics[width=\linewidth]{figures/edit2.png}
+        \caption{additional fields}
+    \end{subfigure}
+    \caption{Create / Edit Form}
+\end{figure}
+
+The delete button seeks confirmation from the user to delete an entry with a small pop-up before deleting an entry:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/delete.png}
+    \caption{Pop-up at delete}
+    %\label{fig:enter-label}
+\end{figure}
